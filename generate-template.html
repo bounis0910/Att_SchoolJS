@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Sample Excel Template</title>
+  </head>
+  <body>
+    <h1>Excel Template Generator</h1>
+    <p>
+      Click the button below to generate a sample attendance Excel file with all
+      classes.
+    </p>
+    <button
+      onclick="generateSampleExcel()"
+      style="padding: 15px 30px; font-size: 16px; cursor: pointer"
+    >
+      Generate Sample Excel File
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+      // Sample student data for each class
+      const classStudents = {
+        "Class 1A": [
+          { id: "S001", name: "Alice Johnson" },
+          { id: "S002", name: "Bob Smith" },
+          { id: "S003", name: "Charlie Brown" },
+          { id: "S004", name: "Diana Prince" },
+          { id: "S005", name: "Ethan Hunt" },
+          { id: "S006", name: "Fiona Green" },
+          { id: "S007", name: "George Wilson" },
+          { id: "S008", name: "Hannah Lee" },
+        ],
+        "Class 1B": [
+          { id: "S009", name: "Ian Malcolm" },
+          { id: "S010", name: "Julia Roberts" },
+          { id: "S011", name: "Kevin Hart" },
+          { id: "S012", name: "Laura Palmer" },
+          { id: "S013", name: "Mike Ross" },
+          { id: "S014", name: "Nina Simone" },
+        ],
+        "Class 2A": [
+          { id: "S015", name: "Oscar Wilde" },
+          { id: "S016", name: "Patricia Clarke" },
+          { id: "S017", name: "Quentin Tarantino" },
+          { id: "S018", name: "Rachel Green" },
+          { id: "S019", name: "Samuel Jackson" },
+          { id: "S020", name: "Tina Turner" },
+        ],
+        "Class 2B": [
+          { id: "S021", name: "Ulysses Grant" },
+          { id: "S022", name: "Vanessa Williams" },
+          { id: "S023", name: "Walter White" },
+          { id: "S024", name: "Xena Warrior" },
+          { id: "S025", name: "Yara Shahidi" },
+        ],
+        "Class 3A": [
+          { id: "S026", name: "Zachary Levi" },
+          { id: "S027", name: "Amy Adams" },
+          { id: "S028", name: "Brandon Lee" },
+          { id: "S029", name: "Chloe Kim" },
+          { id: "S030", name: "Derek Shepherd" },
+        ],
+        "Class 3B": [
+          { id: "S031", name: "Elena Gilbert" },
+          { id: "S032", name: "Felix Felicis" },
+          { id: "S033", name: "Gina Rodriguez" },
+          { id: "S034", name: "Henry Cavill" },
+          { id: "S035", name: "Iris West" },
+        ],
+      };
+
+      function generateSampleExcel() {
+        // Create a new workbook
+        const workbook = XLSX.utils.book_new();
+
+        // Get current date and previous dates for sample data
+        const today = new Date();
+        const dates = [];
+        for (let i = 4; i >= 0; i--) {
+          const date = new Date(today);
+          date.setDate(date.getDate() - i);
+          dates.push(date.toISOString().split("T")[0]);
+        }
+
+        const periods = [
+          "Period 1",
+          "Period 2",
+          "Period 3",
+          "Period 4",
+          "Period 5",
+          "Period 6",
+        ];
+        const teachers = [
+          "Mr. Smith",
+          "Mrs. Johnson",
+          "Ms. Williams",
+          "Mr. Brown",
+          "Dr. Davis",
+        ];
+
+        // Create a sheet for each class
+        Object.keys(classStudents).forEach((className) => {
+          const students = classStudents[className];
+          const data = [
+            [
+              "Date",
+              "Period",
+              "Student ID",
+              "Student Name",
+              "Status",
+              "Teacher",
+            ],
+          ];
+
+          // Generate sample attendance data for the last 5 days
+          dates.forEach((date) => {
+            // Sample: 2-3 random periods per day
+            const numPeriods = Math.floor(Math.random() * 2) + 2;
+            const selectedPeriods = [];
+
+            for (let i = 0; i < numPeriods; i++) {
+              let period = periods[Math.floor(Math.random() * periods.length)];
+              if (!selectedPeriods.includes(period)) {
+                selectedPeriods.push(period);
+              }
+            }
+
+            selectedPeriods.forEach((period) => {
+              const teacher =
+                teachers[Math.floor(Math.random() * teachers.length)];
+
+              students.forEach((student) => {
+                // 90% chance of being present (realistic attendance)
+                const status = Math.random() < 0.9 ? "present" : "absent";
+                data.push([
+                  date,
+                  period,
+                  student.id,
+                  student.name,
+                  status,
+                  teacher,
+                ]);
+              });
+            });
+          });
+
+          // Create worksheet from data
+          const worksheet = XLSX.utils.aoa_to_sheet(data);
+
+          // Set column widths
+          worksheet["!cols"] = [
+            { wch: 12 }, // Date
+            { wch: 15 }, // Period
+            { wch: 12 }, // Student ID
+            { wch: 20 }, // Student Name
+            { wch: 10 }, // Status
+            { wch: 15 }, // Teacher
+          ];
+
+          // Add worksheet to workbook
+          XLSX.utils.book_append_sheet(workbook, worksheet, className);
+        });
+
+        // Save the file
+        XLSX.writeFile(workbook, "Attendance_Template.xlsx");
+        alert("Sample Excel file has been generated and downloaded!");
+      }
+    </script>
+  </body>
+</html>

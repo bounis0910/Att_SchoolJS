@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Attendance System</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>📚 Student Attendance System</h1>
+        <div id="currentDateTime"></div>
+      </header>
+
+      <!-- Teacher and Class Selection Section -->
+      <section class="selection-panel">
+        <div class="form-group">
+          <label for="teacherSelect">Select Teacher:</label>
+          <select id="teacherSelect">
+            <option value="">-- Select Teacher --</option>
+            <option value="Mr. Smith">Mr. Smith</option>
+            <option value="Mrs. Johnson">Mrs. Johnson</option>
+            <option value="Ms. Williams">Ms. Williams</option>
+            <option value="Mr. Brown">Mr. Brown</option>
+            <option value="Dr. Davis">Dr. Davis</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="classSelect">Select Class:</label>
+          <select id="classSelect" disabled>
+            <option value="">-- Select Class --</option>
+            <option value="Class 1A">Class 1A</option>
+            <option value="Class 1B">Class 1B</option>
+            <option value="Class 2A">Class 2A</option>
+            <option value="Class 2B">Class 2B</option>
+            <option value="Class 3A">Class 3A</option>
+            <option value="Class 3B">Class 3B</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="periodSelect">Current Period:</label>
+          <div style="margin-bottom: 8px">
+            <label
+              style="
+                display: inline-flex;
+                align-items: center;
+                cursor: pointer;
+                font-weight: normal;
+              "
+            >
+              <input
+                type="checkbox"
+                id="manualOverride"
+                style="margin-right: 8px; cursor: pointer"
+              />
+              <span>Manual Override (Select Any Period)</span>
+            </label>
+          </div>
+          <select id="periodSelect" disabled>
+            <option value="">-- Detecting Period --</option>
+            <option value="Period 1" data-start="8" data-end="9">
+              Period 1 (8:00 AM - 9:00 AM)
+            </option>
+            <option value="Period 2" data-start="9" data-end="10">
+              Period 2 (9:00 AM - 10:00 AM)
+            </option>
+            <option value="Period 3" data-start="10" data-end="11">
+              Period 3 (10:00 AM - 11:00 AM)
+            </option>
+            <option value="Period 4" data-start="11" data-end="12">
+              Period 4 (11:00 AM - 12:00 PM)
+            </option>
+            <option value="Period 5" data-start="13" data-end="14">
+              Period 5 (1:00 PM - 2:00 PM)
+            </option>
+            <option value="Period 6" data-start="14" data-end="15">
+              Period 6 (2:00 PM - 3:00 PM)
+            </option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Attendance Section -->
+      <section
+        id="attendanceSection"
+        class="attendance-section"
+        style="display: none"
+      >
+        <div class="section-header">
+          <h2>Student Attendance</h2>
+          <div class="attendance-info">
+            <span id="selectedTeacher"></span> |
+            <span id="selectedClass"></span> |
+            <span id="selectedPeriod"></span>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button id="markAllPresent" class="btn btn-success">
+            Mark All Present
+          </button>
+          <button id="markAllAbsent" class="btn btn-danger">
+            Mark All Absent
+          </button>
+        </div>
+
+        <div id="studentList" class="student-list">
+          <!-- Student cards will be dynamically added here -->
+        </div>
+
+        <div class="action-buttons">
+          <button id="saveAttendance" class="btn btn-primary">
+            💾 Save Attendance to Excel
+          </button>
+          <button id="loadExcel" class="btn btn-secondary">
+            📂 Load Excel File
+          </button>
+          <input
+            type="file"
+            id="excelFileInput"
+            accept=".xlsx, .xls"
+            style="display: none"
+          />
+        </div>
+      </section>
+
+      <!-- Statistics Section -->
+      <section id="statsSection" class="stats-section" style="display: none">
+        <h3>Today's Summary</h3>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Students</div>
+            <div class="stat-value" id="totalStudents">0</div>
+          </div>
+          <div class="stat-card present">
+            <div class="stat-label">Present</div>
+            <div class="stat-value" id="presentCount">0</div>
+          </div>
+          <div class="stat-card absent">
+            <div class="stat-label">Absent</div>
+            <div class="stat-value" id="absentCount">0</div>
+          </div>
+          <div class="stat-card percentage">
+            <div class="stat-label">Attendance Rate</div>
+            <div class="stat-value" id="attendanceRate">0%</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Include SheetJS library for Excel handling -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

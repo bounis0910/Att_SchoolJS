@@ -1,0 +1,74 @@
+STUDENT ATTENDANCE SYSTEM - USAGE GUIDE
+========================================
+
+CURRENT ISSUE RESOLVED: Student List Not Showing
+-------------------------------------------------
+
+The student list wasn't showing because you're currently outside of scheduled class hours.
+
+SOLUTION: Manual Override Feature Added
+----------------------------------------
+
+A "Manual Override" checkbox has been added above the Period selection dropdown.
+
+HOW TO USE:
+-----------
+
+1. Open index.html in your web browser
+
+2. Select a teacher from the dropdown
+
+3. Select a class
+
+4. NOW YOU HAVE TWO OPTIONS:
+
+   OPTION A - Automatic Period Detection (Normal Use):
+   - If it's during class hours (8 AM - 3 PM, excluding lunch), the period is automatically selected
+   - The student list will appear automatically
+   
+   OPTION B - Manual Override (Testing/Off-Hours Use):
+   - Check the "Manual Override (Select Any Period)" checkbox
+   - The Period dropdown will become enabled
+   - Select any period manually
+   - The student list will appear
+
+5. Mark attendance for students
+
+6. Save to Excel
+
+CURRENT TIME: It's 12:39 PM (Lunch Break)
+------------------------------------------
+- Period 4 ended at 12:00 PM
+- Period 5 starts at 1:00 PM
+- To test now, use the Manual Override checkbox!
+
+CLASS SCHEDULE:
+---------------
+Period 1: 8:00 AM - 9:00 AM
+Period 2: 9:00 AM - 10:00 AM
+Period 3: 10:00 AM - 11:00 AM
+Period 4: 11:00 AM - 12:00 PM
+LUNCH: 12:00 PM - 1:00 PM
+Period 5: 1:00 PM - 2:00 PM
+Period 6: 2:00 PM - 3:00 PM
+
+FEATURES:
+---------
+✓ Automatic period detection based on current time
+✓ Manual override for testing or making up missed attendance
+✓ Visual feedback (green = present, red = absent)
+✓ Quick actions (Mark All Present/Absent)
+✓ Real-time statistics
+✓ Excel export/import
+✓ Responsive design
+
+TROUBLESHOOTING:
+----------------
+Q: Students don't show up?
+A: Check the "Manual Override" checkbox and select a period manually
+
+Q: Period dropdown is disabled?
+A: Either wait for class time OR enable Manual Override
+
+Q: Can't select period?
+A: Make sure you've selected both Teacher and Class first, then enable Manual Override
